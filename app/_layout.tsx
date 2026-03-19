@@ -1,24 +1,12 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import { Stack } from "expo-router";
+import { useFonts } from "react-native";
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
-  return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
-  );
+  const [loadedFonts] = useFonts({
+    "monst-reg": require("../assets/fonts/Montserrate-Regular.ttf"),
+    "monst-semiBold": require("../assets/fonts/Montserrate-Semi-bold.ttf"),
+    "monst-bold": require("../assets/fonts/Montserrate-bold.ttf"),
+    "monst-extraBold": require("../assets/fonts/Montserrate-ExtraBold.ttf"),
+  });
+  return <Stack />;
 }
